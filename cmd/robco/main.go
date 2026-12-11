@@ -48,13 +48,15 @@ func main() {
 			fmt.Println("\n*** ACCESS GRANTED ***")
 			break
 		} else if lost {
-			fmt.Println("> Entry denied. Likeness = ", likeness)
+			fmt.Printf("> Entry denied.")
+			fmt.Printf("\n> %d/%d correct.", likeness, len(guess))
 			fmt.Println("\n!!! WARNING: LOCKOUT IMMINENT !!!")
 			fmt.Println("*** TERMINAL LOCKED ***")
 			break
 		} else {
-			fmt.Printf("> Entry denied. Likeness = %d\n", likeness)
-			fmt.Printf("> %d ATTEMPTS LEFT: %s\n\n", game.AttemptsLeft(), strings.Repeat("█ ", game.AttemptsLeft()))
+			fmt.Printf("> Entry denied.")
+			fmt.Printf("\n> %d/%d correct.", likeness, len(guess))
+			fmt.Printf("\n> %d ATTEMPTS LEFT: %s\n\n", game.AttemptsLeft(), strings.Repeat("█ ", game.AttemptsLeft()))
 		}
 	}
 }
